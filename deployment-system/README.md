@@ -73,11 +73,11 @@ This will set up:
 - Grafana for metrics visualization
 - Required Kubernetes resources (namespaces, services, etc.)
 - There will expose the commands to get user and password for Jenkins and Grafana.
-    ```
-    grafana_admin_password = "kubectl get secret --namespace iac grafana -o jsonpath='{.data.admin-password}' | base64 --decode"
-    jenkins_admin_password = "kubectl get secret --namespace iac jenkins -o jsonpath='{.data.jenkins-admin-password}' | base64 --decode"
-    jenkins_admin_user = "kubectl get secret --namespace iac jenkins -o jsonpath='{.data.jenkins-admin-user}' | base64 --decode"
-    ```
+  ```
+  grafana_admin_password = "kubectl get secret --namespace iac grafana -o jsonpath='{.data.admin-password}' | base64 --decode"
+  jenkins_admin_password = "kubectl get secret --namespace iac jenkins -o jsonpath='{.data.jenkins-admin-password}' | base64 --decode"
+  jenkins_admin_user = "kubectl get secret --namespace iac jenkins -o jsonpath='{.data.jenkins-admin-user}' | base64 --decode"
+  ```
 
 ## Build and Deploy the Application
 
@@ -156,20 +156,27 @@ Here's why we test infrastructure:
 
 Our `test.sh` script performs **comprehensive tests**:
 
-* **Cluster Connectivity** - Verifies Kind cluster is accessible
-* **Node Health** - Ensures all Kubernetes nodes are ready
-* **Namespace Validation** - Confirms required namespaces exist
-* **Service Deployment** - Validates all Helm releases are deployed successfully
-* **Pod Status** - Checks that all pods are running properly
-* **Network Services** - Verifies services are exposed on correct NodePorts
-* **Endpoint Connectivity** - Tests HTTP accessibility of all services
-* **Security Configuration** - Validates RBAC permissions for Jenkins
-* **Credential Management** - Retrieves and validates service credentials
-* **Service Authentication** - Tests access to protected services
-* **Pipeline Configuration** - Validates Jenkins pipeline creation
+- **Cluster Connectivity** - Verifies Kind cluster is accessible
+- **Node Health** - Ensures all Kubernetes nodes are ready
+- **Namespace Validation** - Confirms required namespaces exist
+- **Service Deployment** - Validates all Helm releases are deployed successfully
+- **Pod Status** - Checks that all pods are running properly
+- **Network Services** - Verifies services are exposed on correct NodePorts
+- **Endpoint Connectivity** - Tests HTTP accessibility of all services
+- **Security Configuration** - Validates RBAC permissions for Jenkins
+- **Credential Management** - Retrieves and validates service credentials
+- **Service Authentication** - Tests access to protected services
+- **Pipeline Configuration** - Validates Jenkins pipeline creation
 
 ### Sample of test result output
+
 The testing script provides detailed output, indicating the success or failure of each test case.
 Below is a sample output from the test script:
 
 ![test.output.png](test.output.png)
+
+![tofu.test.output.png](tofu.test.output.png)
+
+## Demo
+
+<video src="./demo.mp4" controls width="100%"></video>
