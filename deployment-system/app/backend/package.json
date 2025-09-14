@@ -5,7 +5,8 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "test": "jest"
+    "test": "jest",
+    "test:ci": "jest --reporters=default --reporters=jest-junit"
   },
   "dependencies": {
     "cors": "^2.8.5",
